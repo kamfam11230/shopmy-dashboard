@@ -1,0 +1,53 @@
+name: Scraper health report
+
+on:
+  schedule:
+    - cron: '23 13 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency: scraper-health-report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Record scraper health on the scraper-health branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          workflow="$repo/actions/workflows/scraper.yml"
+          state=$(gh api "$workflow" --jq .state)
+          run=$(gh api "$workflow/runs?status=success&per_page=1" --jq '.workflow_runs[0]')
+          updated=$(jq -r '.updated_at // empty' <<< "$run")
+          link=$(jq -r '.html_url // "Unavailable"' <<< "$run")
+          today=$(date -u +%F)
+          report="reports/$today.md"
+          {
+            echo "# ShopMy scraper health on $today UTC"
+            echo
+            echo "Workflow state is $state."
+            echo "Last successful run finished at ${updated:-unknown}."
+            echo "$link"
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          branches=$(gh api "$repo/git/matching-refs/heads/scraper-health" --jq '.[].ref')
+          if ! grep -qx 'refs/heads/scraper-health' <<< "$branches"; then
+            gh api "$repo/git/refs" -f ref=refs/heads/scraper-health -f sha="$GITHUB_SHA" --silent
+          fi
+          tree=$(gh api "$repo/git/trees/scraper-health?recursive=1" --jq '.tree[].path')
+          if ! grep -qx "$report" <<< "$tree"; then
+            gh api "$repo/contents/$report" -X PUT -f branch=scraper-health \
+              -f message="[CF-Pages-Skip] Record scraper health for $today" \
+              -f content="$(base64 -w0 report.md)" --silent
+          fi
+          if [[ "$state" != active || -z "$updated" ]] || (( $(date +%s) - $(date -d "$updated" +%s) > 43200 )); then
+            echo "::error::Scraper inactive or no successful run in 12 hours"
+            exit 1
+          fi
