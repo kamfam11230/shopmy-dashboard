@@ -1,6 +1,7 @@
 export const CREATORS = [
   { username: 'bigcityshopper',       name: 'BIG CITY SHOPPER' },
   { username: 'themommydictionary',   name: 'Cami Bouskila' },
+  { username: 'asna1183',             name: 'Wardrobe Notes' },
   { username: 'thebestkeptsecret',    name: 'The Best Kept Secret' },
   { username: 'malkahhartman',        name: 'Malkah Hartman' },
   { username: 'siporah',              name: 'Siporah' },
