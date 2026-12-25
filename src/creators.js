@@ -6,6 +6,7 @@ export const CREATORS = [
   { username: 'malkahhartman',        name: 'Malkah Hartman' },
   { username: 'siporah',              name: 'Siporah' },
   { username: 'moonlight',            name: 'Aidel Zimmerman' },
+  { username: 'yittyrosenberg',       name: 'Yitty Rosenberg' },
   { username: 'designerthreads',      name: 'Designer Threads' },
   { username: 'thisthat',             name: 'This That' },
   { username: 'betweencarpools',      name: 'Between Carpools' },

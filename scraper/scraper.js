@@ -26,7 +26,7 @@ const CREATORS = [
   'styledbynomi', 'rachelw', 'shiraadar', 'looksbybecs',
   'designerthreads', 'leahslinks', 'yglamm15',
   'fitsbyyaf', 'shanatoiv', 'thebestkeptsecret', 'thisthat',
-  'malkahhartman', 'siporah', 'asna1183',
+  'malkahhartman', 'siporah', 'asna1183', 'yittyrosenberg',
 ];
 
 const DAYS_BACK = 30;
