@@ -25,7 +25,7 @@ const CREATORS = [
   'rivkirabinowitz', 'ladiesshoppinglinks', 'bigcityshopper',
   'styledbynomi', 'rachelw', 'shiraadar', 'looksbybecs',
   'designerthreads', 'leahslinks', 'yglamm15',
-  'fitsbyyaf', 'shanatoiv', 'thebestkeptsecret', 'thisthat',
+  'fitsbyyaf', 'thebestkeptsecret', 'thisthat',
   'malkahhartman', 'siporah', 'asna1183', 'yittyrosenberg',
 ];
 

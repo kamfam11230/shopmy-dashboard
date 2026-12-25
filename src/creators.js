@@ -35,5 +35,4 @@ export const CREATORS = [
   { username: 'leahslinks',           name: "Leah's Links" },
   { username: 'yglamm15',             name: 'Little Links' },
   { username: 'fitsbyyaf',            name: 'Fits by Yaf' },
-  { username: 'shanatoiv',            name: 'Shana Toiv' },
 ];
